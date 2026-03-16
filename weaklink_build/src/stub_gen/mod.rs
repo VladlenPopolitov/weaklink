@@ -7,6 +7,7 @@ pub(crate) enum TargetOs {
     Linux,
     MacOS,
     Windows,
+    FreeBSD,
 }
 
 pub(crate) trait StubGenerator {

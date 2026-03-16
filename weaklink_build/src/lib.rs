@@ -224,6 +224,8 @@ impl Config {
             TargetOs::MacOS
         } else if self.target.contains("windows") {
             TargetOs::Windows
+        } else if self.target.contains("freebsd") {
+            TargetOs::FreeBSD
         } else {
             panic!("Unsupported OS");
         };

@@ -31,11 +31,15 @@ pub mod unix {
     pub const RTLD_LOCAL: c_int = 0x0000;
     #[cfg(target_os = "macos")]
     pub const RTLD_LOCAL: c_int = 0x0004;
+    #[cfg(target_os = "freebsd")]
+    pub const RTLD_LOCAL: c_int = 0x0000;
 
     #[cfg(target_os = "linux")]
     pub const RTLD_GLOBAL: c_int = 0x0100;
     #[cfg(target_os = "macos")]
     pub const RTLD_GLOBAL: c_int = 0x0008;
+    #[cfg(target_os = "freebsd")]
+    pub const RTLD_GLOBAL: c_int = 0x0100;
 
     #[link(name = "dl")]
     extern "C" {

@@ -54,7 +54,7 @@ pub fn find_latest_deps_artifact(pattern: impl Fn(&str) -> bool) -> Result<PathB
 
 pub fn find_deps_dylib(name: &str) -> Result<PathBuf, io::Error> {
     let target = env::var("TARGET").unwrap();
-    let filename = if target.contains("linux") {
+    let filename = if target.contains("linux") || target.contains("freebsd") {
         format!("lib{name}.so")
     } else if target.contains("darwin") {
         format!("lib{name}.dylib")
